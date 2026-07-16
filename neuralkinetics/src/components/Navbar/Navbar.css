@@ -1,0 +1,266 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  pointer-events: none;
+  transition: background-color 0.4s ease, backdrop-filter 0.4s ease,
+    border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+/* Frosted background fades in once the user scrolls past the hero. */
+.navbar--scrolled {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.navbar__inner > * {
+  pointer-events: auto;
+}
+
+.navbar__left,
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- Menu button: black pill, white circle with plus --- */
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--black);
+  border-radius: 999px;
+  padding: 4px 14px 4px 4px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-btn:hover {
+  transform: translateY(-1px);
+}
+
+.menu-btn__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.menu-btn__label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+/* --- Left info pill --- */
+.nav-info {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: var(--pill-gray);
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+
+.nav-info__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.nav-info__text {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--black);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+/* --- Right launch pill --- */
+.launch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--pill-gray);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.launch-pill__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--black);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.launch-pill__circle:hover {
+  transform: scale(1.06);
+}
+
+.launch-pill__label {
+  display: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+
+/* --- Desktop (768px+) --- */
+@media (min-width: 768px) {
+  .navbar__inner {
+    padding: 24px 32px;
+  }
+
+  .menu-btn__circle,
+  .launch-pill__circle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-info {
+    display: inline-flex;
+  }
+
+  .launch-pill__label {
+    display: inline;
+  }
+}
+
+/* --- Logged-out: login button --- */
+.login-btn {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--white);
+  background: var(--black);
+  border-radius: 999px;
+  padding: 11px 20px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* --- Logged-in: account dropdown --- */
+.account {
+  position: relative;
+}
+
+.account__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.24);
+}
+
+.account__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px;
+}
+
+.account__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.account__email {
+  font-size: 12px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.account__divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: 4px 0;
+}
+
+.account__logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  padding: 12px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.account__logout:hover {
+  background: var(--soft-gray);
+}
+
+/* --- Logout confirmation --- */
+.account__confirm {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.account__confirm-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+}
+.account__confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+.account__confirm-yes {
+  flex: 1;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--white);
+  background: #b42318;
+  border-radius: 8px;
+  padding: 9px;
+  transition: opacity 0.2s ease;
+}
+.account__confirm-yes:hover { opacity: 0.9; }
+.account__confirm-no {
+  flex: 1;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--black);
+  background: var(--soft-gray);
+  border-radius: 8px;
+  padding: 9px;
+  transition: background 0.2s ease;
+}
+.account__confirm-no:hover { background: var(--border-mid); }

@@ -1,0 +1,333 @@
+.jf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* LEFT PANEL */
+.jf-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.jf-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.jf-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--black);
+  padding: 11px 13px;
+  border: 1px solid var(--border-mid);
+  border-radius: 12px;
+  background: var(--off-white);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.jf-input:focus {
+  outline: none;
+  border-color: var(--black);
+  background: var(--white);
+}
+
+/* --- Segmented control (Jobs / Internships) with sliding highlight --- */
+.jf-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: var(--off-white);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.jf-seg-slider {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: var(--black);
+  border-radius: 10px;
+  z-index: 0;
+}
+
+.jf-seg-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: transparent;
+  transition: color 0.25s ease;
+}
+
+.jf-seg-btn--on {
+  color: var(--white);
+}
+
+.jf-upload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  padding: 12px 14px;
+  border: 1.5px dashed var(--border-mid);
+  border-radius: 12px;
+  background: var(--off-white);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  word-break: break-all;
+}
+
+.jf-upload:hover {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.jf-upload--done {
+  border-style: solid;
+  border-color: #067647;
+  color: #067647;
+  background: rgba(6, 118, 71, 0.05);
+}
+
+.jf-error {
+  font-size: 13px;
+  color: #b42318;
+  background: rgba(180, 35, 24, 0.06);
+  border: 1px solid rgba(180, 35, 24, 0.15);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.jf-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.jf-search:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.jf-search:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.jf-spin {
+  animation: jf-spin 0.9s linear infinite;
+}
+
+@keyframes jf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* DIVIDER — hidden on mobile (stacked), vertical line on desktop */
+.jf-divider {
+  display: none;
+}
+
+/* RIGHT PANEL */
+.jf-right {
+  min-height: 300px;
+}
+
+.jf-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.jf-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jf-results-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.jf-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 16px;
+  background: var(--off-white);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.jf-card:hover {
+  border-color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.15);
+}
+
+.jf-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jf-card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.jf-card-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.jf-fit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+}
+
+.jf-fit-num {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.jf-fit-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.jf-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.jf-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jf-card-reason {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--black);
+  padding: 10px 12px;
+  background: var(--white);
+  border-radius: 10px;
+  border-left: 2px solid var(--border-mid);
+  margin-bottom: 10px;
+}
+
+.jf-card-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.jf-disclaimer {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Two-column on wider overlays, with a vertical divider between them */
+@media (min-width: 720px) {
+  .jf {
+    grid-template-columns: 300px 1px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* LEFT form: pinned — sticks in place while the results scroll beside it */
+  .jf-left {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+
+  /* RIGHT results: bounded to the visible window height and scrolls on its own.
+     Using a viewport-based height avoids depending on parent height chains
+     (which break through the .hub / .overlay__body wrappers). */
+  .jf-right {
+    max-height: calc(90vh - 210px);
+    overflow-y: auto;
+    padding-right: 6px;
+    padding-bottom: 8px;
+  }
+
+  .jf-divider {
+    display: block;
+    align-self: stretch;
+    width: 1px;
+    min-height: 100%;
+    background: linear-gradient(to bottom,
+        transparent,
+        var(--border-light) 12%,
+        var(--border-light) 88%,
+        transparent);
+  }
+}

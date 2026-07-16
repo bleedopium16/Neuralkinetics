@@ -1,0 +1,133 @@
+.auth {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 17, 17, 0.32);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.auth__card {
+  position: relative;
+  width: min(420px, 100%);
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: 40px 32px 32px;
+  box-shadow: 0 48px 96px -32px rgba(0, 0, 0, 0.4);
+}
+
+.auth__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--black);
+  transition: background-color 0.2s ease;
+}
+
+.auth__close:hover {
+  background: var(--soft-gray);
+}
+
+.auth__title {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.auth__subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.auth__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.auth__input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--black);
+  padding: 12px 14px;
+  border: 1px solid var(--border-mid);
+  border-radius: 12px;
+  background: var(--off-white);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth__input::placeholder {
+  color: rgba(17, 17, 17, 0.35);
+}
+
+.auth__input:focus {
+  outline: none;
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.auth__error {
+  font-size: 12px;
+  color: #b42318;
+  margin-top: -2px;
+}
+
+.auth__submit {
+  margin-top: 6px;
+  width: 100%;
+  padding: 13px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth__submit:hover {
+  transform: translateY(-1px);
+}
+
+.auth__switch {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth__switch-btn {
+  margin-left: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}

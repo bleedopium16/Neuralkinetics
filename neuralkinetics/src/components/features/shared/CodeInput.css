@@ -1,0 +1,80 @@
+.ci { display: flex; flex-direction: column; gap: 12px; }
+
+.ci-toolbar { display: flex; gap: 8px; }
+
+.ci-lang {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--black);
+  padding: 8px 12px;
+  border: 1px solid var(--border-mid);
+  border-radius: 10px;
+  background: var(--off-white);
+  cursor: pointer;
+}
+.ci-lang:focus { outline: none; border-color: var(--black); }
+
+.ci-code {
+  font-family: 'SF Mono', 'Fira Code', Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--black);
+  min-height: 220px;
+  padding: 16px;
+  border: 1px solid var(--border-mid);
+  border-radius: 14px;
+  background: var(--off-white);
+  resize: vertical;
+  tab-size: 2;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ci-code:focus { outline: none; border-color: var(--black); background: var(--white); }
+.ci-code::placeholder { color: rgba(17,17,17,0.35); font-family: 'Inter', sans-serif; }
+
+.ci-error {
+  font-size: 13px;
+  color: #b42318;
+  background: rgba(180,35,24,0.06);
+  border: 1px solid rgba(180,35,24,0.15);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ci-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), opacity 0.2s ease;
+}
+.ci-submit:hover:not(:disabled) { transform: translateY(-1px); }
+.ci-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ci-spin { animation: ci-spin 0.9s linear infinite; }
+@keyframes ci-spin { to { transform: rotate(360deg); } }
+
+.ci-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  padding: 8px 14px;
+  border: 1px solid var(--border-mid);
+  border-radius: 10px;
+  background: var(--off-white);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ci-upload:hover:not(:disabled) { border-color: var(--black); background: var(--white); }
+.ci-upload:disabled { opacity: 0.5; cursor: not-allowed; }

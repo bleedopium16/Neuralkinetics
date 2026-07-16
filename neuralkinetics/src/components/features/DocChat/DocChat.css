@@ -1,0 +1,34 @@
+.dc { display: flex; flex-direction: column; gap: 12px; }
+.dc-badge {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  font-size: 11px; font-weight: 500; color: var(--text-muted);
+  background: var(--off-white); border: 1px solid var(--border-light);
+  border-radius: 999px; padding: 5px 12px;
+}
+.dc-chat { display: flex; flex-direction: column; gap: 12px; max-height: 400px; overflow-y: auto; padding: 4px 2px; }
+.dc-msg { max-width: 85%; font-size: 14px; line-height: 1.55; padding: 12px 15px; border-radius: 16px; }
+.dc-msg--user { align-self: flex-end; background: var(--black); color: var(--white); border-bottom-right-radius: 4px; }
+.dc-msg--ai { align-self: flex-start; background: var(--off-white); border: 1px solid var(--border-light); border-bottom-left-radius: 4px; color: var(--black); display: flex; flex-direction: column; }
+.dc-thinking { flex-direction: row; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; }
+.dc-spin { animation: dc-spin 0.9s linear infinite; }
+@keyframes dc-spin { to { transform: rotate(360deg); } }
+.dc-notfound {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  color: #b54708; background: rgba(181,71,8,0.08); border-radius: 999px;
+  padding: 3px 9px; margin-bottom: 8px; align-self: flex-start;
+}
+.dc-meta { font-size: 10.5px; color: var(--text-muted); margin-top: 8px; }
+.dc-input-row { display: flex; gap: 10px; }
+.dc-input {
+  flex: 1; font-family: inherit; font-size: 14px; color: var(--black);
+  padding: 12px 14px; border: 1px solid var(--border-mid); border-radius: 14px;
+  background: var(--off-white); transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dc-input:focus { outline: none; border-color: var(--black); background: var(--white); }
+.dc-send {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: var(--white);
+  transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), opacity 0.2s ease;
+}
+.dc-send:hover:not(:disabled) { transform: scale(1.06); }
+.dc-send:disabled { opacity: 0.4; cursor: not-allowed; }

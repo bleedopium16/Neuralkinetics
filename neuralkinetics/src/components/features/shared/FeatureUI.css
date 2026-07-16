@@ -1,0 +1,110 @@
+.fu { display: flex; flex-direction: column; gap: 20px; }
+
+/* Upload */
+.fu-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  border: 1.5px dashed var(--border-mid);
+  border-radius: 18px;
+  background: var(--off-white);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+  margin-bottom: 12px;
+}
+.fu-drop:hover { border-color: var(--black); background: var(--white); }
+.fu-drop--busy { cursor: default; border-style: solid; }
+.fu-file { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fu-drop--busy .fu-file { pointer-events: none; }
+
+.fu-center {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; text-align: center; padding: 24px; font-size: 14px; color: var(--black);
+}
+.fu-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--white); border: 1px solid var(--border-light); margin-bottom: 6px;
+}
+.fu-title { font-size: 15px; font-weight: 500; }
+.fu-muted { font-size: 13px; color: var(--text-muted); }
+.fu-spin { animation: fu-spin 0.9s linear infinite; color: var(--black); }
+@keyframes fu-spin { to { transform: rotate(360deg); } }
+
+.fu-error {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #b42318;
+  background: rgba(180,35,24,0.06); border: 1px solid rgba(180,35,24,0.15);
+  border-radius: 12px; padding: 12px 14px;
+}
+
+/* Back */
+.fu-back {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  font-family: inherit; font-size: 13px; font-weight: 500; color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+.fu-back:hover { color: var(--black); }
+
+/* Score header */
+.fu-score-row {
+  display: flex; align-items: center; gap: 20px; padding: 20px;
+  background: var(--off-white); border: 1px solid var(--border-light); border-radius: 16px;
+}
+.fu-score { display: flex; align-items: baseline; flex-shrink: 0; }
+.fu-score-num { font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.fu-score-max { font-size: 16px; color: var(--text-muted); margin-left: 2px; }
+.fu-verdict { font-size: 14px; line-height: 1.55; color: var(--black); }
+
+/* Blocks / lists / chips */
+.fu-block { display: flex; flex-direction: column; gap: 12px; }
+.fu-block-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.fu-block-title--good { color: #067647; }
+.fu-block-title--warn { color: #b54708; }
+.fu-block-title--info { color: #111111; }
+
+.fu-items { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.fu-item {
+  position: relative; font-size: 14px; line-height: 1.55; color: var(--black);
+  padding: 12px 16px 12px 34px; background: var(--off-white);
+  border: 1px solid var(--border-light); border-radius: 12px;
+}
+.fu-item::before {
+  content: ''; position: absolute; left: 16px; top: 18px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--black);
+}
+
+.fu-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fu-chip {
+  font-size: 12px; font-weight: 500; padding: 7px 13px; border-radius: 999px;
+  background: var(--off-white); border: 1px solid var(--border-mid); color: var(--black);
+}
+
+/* Inputs (job description / role) */
+.fu-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.fu-label { font-size: 12px; font-weight: 500; color: var(--black); }
+.fu-textarea, .fu-input {
+  font-family: inherit; font-size: 14px; color: var(--black);
+  padding: 12px 14px; border: 1px solid var(--border-mid); border-radius: 12px;
+  background: var(--off-white); transition: border-color 0.2s ease, background 0.2s ease;
+  width: 100%; resize: vertical;
+}
+.fu-textarea { min-height: 120px; line-height: 1.5; }
+.fu-textarea:focus, .fu-input:focus {
+  outline: none; border-color: var(--black); background: var(--white);
+}
+.fu-submit {
+  width: 100%; padding: 13px; border-radius: 999px; background: var(--black);
+  color: var(--white); font-family: inherit; font-size: 14px; font-weight: 500;
+  transition: transform 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+.fu-submit:hover:not(:disabled) { transform: translateY(-1px); }
+.fu-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Items that supply their own content/layout — no decorative left dot. */
+.fu-item--nodot::before { display: none; }

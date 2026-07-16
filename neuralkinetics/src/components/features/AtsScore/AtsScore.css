@@ -1,0 +1,159 @@
+.ats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- Upload zone (shares look with Resume Analysis) --- */
+.ats__drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  border: 1.5px dashed var(--border-mid);
+  border-radius: 18px;
+  background: var(--off-white);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ats__drop:hover { border-color: var(--black); background: var(--white); }
+.ats__drop--busy { cursor: default; border-style: solid; }
+
+.ats__file {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ats__drop--busy .ats__file { pointer-events: none; }
+
+.ats__prompt, .ats__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 24px;
+}
+
+.ats__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  margin-bottom: 6px;
+}
+
+.ats__title { font-size: 15px; font-weight: 500; color: var(--black); }
+.ats__hint, .ats__filename { font-size: 13px; color: var(--text-muted); }
+.ats__loading { font-size: 14px; color: var(--black); }
+
+.ats__spin { animation: ats-spin 0.9s linear infinite; color: var(--black); }
+@keyframes ats-spin { to { transform: rotate(360deg); } }
+
+.ats__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #b42318;
+  background: rgba(180, 35, 24, 0.06);
+  border: 1px solid rgba(180, 35, 24, 0.15);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+/* --- Results --- */
+.ats__back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+.ats__back:hover { color: var(--black); }
+
+.ats__score-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--off-white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+}
+.ats__score { display: flex; align-items: baseline; flex-shrink: 0; }
+.ats__score-num { font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.ats__score-max { font-size: 16px; color: var(--text-muted); margin-left: 2px; }
+.ats__verdict { font-size: 14px; line-height: 1.55; color: var(--black); }
+
+/* Category breakdown */
+.ats__cats { display: flex; flex-direction: column; gap: 18px; }
+.ats__cat { display: flex; flex-direction: column; gap: 7px; }
+.ats__cat-head { display: flex; align-items: baseline; justify-content: space-between; }
+.ats__cat-name { font-size: 13px; font-weight: 500; color: var(--black); }
+.ats__cat-score { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+.ats__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--soft-gray);
+  overflow: hidden;
+}
+.ats__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--black);
+}
+.ats__cat-note { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+
+/* Blocks */
+.ats__block { display: flex; flex-direction: column; gap: 12px; }
+.ats__block-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.ats__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ats__chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--off-white);
+  border: 1px solid var(--border-mid);
+  color: var(--black);
+}
+.ats__fixes { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ats__fix {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--black);
+  padding: 12px 16px 12px 34px;
+  background: var(--off-white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+}
+.ats__fix::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--black);
+}

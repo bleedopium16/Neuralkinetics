@@ -1,0 +1,110 @@
+.mi { display: flex; flex-direction: column; gap: 16px; }
+
+.mi-intro {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+/* Progress */
+.mi-progress { display: flex; flex-direction: column; gap: 8px; }
+.mi-progress-track {
+  height: 6px; border-radius: 999px; background: var(--soft-gray); overflow: hidden;
+}
+.mi-progress-fill { height: 100%; border-radius: 999px; background: var(--black); }
+.mi-progress-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+
+/* Chat area */
+.mi-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.mi-exchange { display: flex; flex-direction: column; gap: 10px; }
+
+.mi-bubble {
+  max-width: 85%;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.mi-bubble--ai {
+  align-self: flex-start;
+  background: var(--off-white);
+  border: 1px solid var(--border-light);
+  border-bottom-left-radius: 4px;
+  color: var(--black);
+}
+
+.mi-bubble--user {
+  align-self: flex-end;
+  background: var(--black);
+  color: var(--white);
+  border-bottom-right-radius: 4px;
+  white-space: pre-wrap;
+}
+
+.mi-cat {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.mi-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.mi-spin { animation: mi-spin 0.9s linear infinite; }
+@keyframes mi-spin { to { transform: rotate(360deg); } }
+
+/* Input */
+.mi-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.mi-input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--black);
+  padding: 12px 14px;
+  border: 1px solid var(--border-mid);
+  border-radius: 14px;
+  background: var(--off-white);
+  resize: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.mi-input:focus { outline: none; border-color: var(--black); background: var(--white); }
+.mi-input:disabled { opacity: 0.6; }
+
+.mi-send {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), opacity 0.2s ease;
+}
+.mi-send:hover:not(:disabled) { transform: scale(1.06); }
+.mi-send:disabled { opacity: 0.4; cursor: not-allowed; }
